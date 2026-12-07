@@ -24,7 +24,7 @@ For local development, clone this repository, install the development dependenci
 
 Create an AdsCrawl API key in your AdsCrawl account, then select **AdsCrawl API** in the node's credentials field and enter the key. The credential is a password field; n8n stores saved credentials encrypted and the node sends the value only in the `x-api-key` request header. Do not put an API key in a workflow parameter, expression, URL, or exported workflow file.
 
-When you test the credential, n8n calls the authenticated `GET /spa-extract/templates` endpoint, which returns built-in template metadata and does not start a page-render task. The AdsCrawl credits table lists extraction `POST` operations and running cloud browsers as credit-consuming operations; this catalog `GET` is not listed as billable. The first node execution calls `POST /html`, and each valid extraction request consumes one credit.
+When you test the credential, n8n calls the authenticated `GET /spa-extract/templates` endpoint, which returns built-in template metadata and does not start a page-render task. The AdsCrawl credits table lists extraction `POST` operations and running cloud browsers as credit-consuming operations; this catalog `GET` is not listed as billable. The first node execution calls `POST /html`; rendered extraction costs 5 credits per delivered page.
 
 ## Usage
 
@@ -51,7 +51,7 @@ This node uses n8n's programmatic style so it can reject private/local target UR
 
 ## Credits, limits, and privacy
 
-AdsCrawl consumes one credit after request validation and before a page-render task is enqueued. Each valid extraction request can therefore use one credit; using the node with multiple input items can create multiple billable requests. See AdsCrawl's [credits and limits](https://docs.adscrawl.net/credits-and-limits) and [`POST /html` API reference](https://docs.adscrawl.net/api-reference/html) before running a large workflow.
+Rendered extraction costs 5 credits per delivered page. Credits are reserved before execution and settled against delivery; a platform failure with no agreed result releases the reservation. Multiple input items can create multiple billable tasks. See AdsCrawl's [credits and limits](https://docs.adscrawl.net/credits-and-limits) and [`POST /html` API reference](https://docs.adscrawl.net/api-reference/html) before running a large workflow.
 
 The API request URL and extracted page content can appear in n8n execution data according to your n8n execution-data settings. Review those settings and the destination site's access rules before processing sensitive pages. Use this node only for sites and content you are authorized to access.
 
